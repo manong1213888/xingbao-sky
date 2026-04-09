@@ -436,7 +436,10 @@ blockquote {
 .primary-button:focus-visible,
 .ghost-button:focus-visible,
 .modal-close:focus-visible,
-.interactive-star:focus-visible {
+.interactive-star:focus-visible,
+.mailbox-pill:focus-visible,
+.letter-tab:focus-visible,
+.wish-toggle:focus-visible {
   outline: 1px solid rgba(218, 225, 255, 0.6);
   outline-offset: 4px;
 }
@@ -574,6 +577,175 @@ blockquote {
 .wish-hint {
   color: var(--muted);
   font-size: 0.92rem;
+}
+
+.ritual-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: 26px;
+  align-items: stretch;
+}
+
+.ritual-card {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 34px 34px 36px;
+  border-radius: 34px;
+  min-height: 280px;
+}
+
+.ritual-card h3 {
+  font-size: 1.48rem;
+  line-height: 1.2;
+}
+
+.ritual-text {
+  color: var(--soft-text);
+  line-height: 1.9;
+  font-size: 1.02rem;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.ritual-text.is-refreshing,
+.modal-body.is-switching,
+.lucky-result-text.is-switching {
+  opacity: 0.55;
+  transform: translateY(4px);
+}
+
+.ritual-button {
+  justify-self: start;
+  margin-top: auto;
+}
+
+.memorial-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.memorial-card::after {
+  content: "";
+  position: absolute;
+  right: -42px;
+  top: -20px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196, 205, 255, 0.12), transparent 70%);
+}
+
+.memorial-intro {
+  max-width: 44rem;
+  color: var(--soft-text);
+  font-size: 0.98rem;
+  line-height: 1.9;
+}
+
+.memorial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.memorial-item {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  min-height: 208px;
+  padding: 22px 22px 24px;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(180deg, rgba(16, 24, 45, 0.7), rgba(9, 15, 28, 0.5)),
+    rgba(8, 14, 27, 0.54);
+  box-shadow: 0 20px 46px rgba(4, 10, 24, 0.18);
+  overflow: hidden;
+}
+
+.memorial-item::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0));
+}
+
+.memorial-item::after {
+  content: "";
+  position: absolute;
+  right: -26px;
+  bottom: -34px;
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(190, 201, 255, 0.12), transparent 70%);
+  opacity: 0.8;
+}
+
+.memorial-item.is-birthday {
+  background:
+    linear-gradient(180deg, rgba(21, 29, 53, 0.76), rgba(10, 17, 31, 0.54)),
+    rgba(8, 14, 27, 0.56);
+}
+
+.memorial-item.is-memory {
+  background:
+    linear-gradient(180deg, rgba(12, 21, 41, 0.78), rgba(9, 15, 28, 0.52)),
+    rgba(8, 14, 27, 0.54);
+}
+
+.memorial-item-kicker {
+  color: rgba(236, 241, 255, 0.64);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.memorial-item-title {
+  font-size: 1.16rem;
+  line-height: 1.34;
+}
+
+.memorial-item-value {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.memorial-item-number {
+  font-family: "Noto Serif SC", serif;
+  font-size: clamp(2.65rem, 4.3vw, 3.45rem);
+  line-height: 0.92;
+  color: var(--text);
+}
+
+.memorial-item-unit {
+  padding-bottom: 8px;
+  color: var(--soft-text);
+  font-size: 0.94rem;
+  letter-spacing: 0.14em;
+}
+
+.memorial-item-meta {
+  color: var(--faint);
+  font-size: 0.88rem;
+  line-height: 1.76;
+}
+
+.memorial-item-note {
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.76;
+}
+
+.memorial-footnote {
+  color: var(--faint);
+  font-size: 0.92rem;
+  line-height: 1.8;
 }
 
 .cards-grid {
@@ -830,6 +1002,107 @@ blockquote {
 .star-6 { top: 73%; left: 50%; }
 .star-7 { top: 79%; left: 79%; }
 
+.lucky-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 24px;
+  justify-items: center;
+  padding: 48px 32px 42px;
+  text-align: center;
+}
+
+.lucky-orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lucky-orbit-ring {
+  position: absolute;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lucky-orbit-ring-a {
+  width: 240px;
+  height: 240px;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.lucky-orbit-ring-b {
+  width: 340px;
+  height: 340px;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.56;
+}
+
+.lucky-orbit-star {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0 24%, rgba(212, 220, 255, 0.56) 44%, transparent 76%);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.42);
+  animation: twinkle 8s ease-in-out infinite;
+}
+
+.lucky-orbit-star-a {
+  top: 58px;
+  left: calc(50% - 120px);
+}
+
+.lucky-orbit-star-b {
+  top: 134px;
+  right: calc(50% - 138px);
+}
+
+.lucky-orbit-star-c {
+  top: 228px;
+  left: calc(50% - 26px);
+}
+
+.lucky-button {
+  position: relative;
+  z-index: 1;
+}
+
+.lucky-result {
+  position: relative;
+  z-index: 1;
+  width: min(720px, 100%);
+  padding: 24px 26px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(10, 17, 31, 0.34);
+  transition: transform 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease, opacity 0.5s ease;
+}
+
+.lucky-result.is-revealing {
+  transform: translateY(-4px) scale(1.01);
+  border-color: rgba(216, 224, 255, 0.18);
+  box-shadow: 0 20px 40px rgba(19, 27, 56, 0.18);
+}
+
+.lucky-result-tag {
+  margin-bottom: 10px;
+  color: var(--faint);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.lucky-result-text {
+  font-family: "Noto Serif SC", serif;
+  font-size: clamp(1.3rem, 2.4vw, 1.72rem);
+  line-height: 1.76;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
 .letter-card {
   display: flex;
   justify-content: space-between;
@@ -841,6 +1114,162 @@ blockquote {
 
 .letter-copy {
   max-width: 36rem;
+}
+
+.mailbox-card {
+  align-items: center;
+}
+
+.mailbox-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.mailbox-pill {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--soft-text);
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: transform 0.35s ease, border-color 0.35s ease, background-color 0.35s ease;
+}
+
+.mailbox-pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.mailbox-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.letter-tab {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--soft-text);
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: transform 0.35s ease, border-color 0.35s ease, background-color 0.35s ease, color 0.35s ease;
+}
+
+.letter-tab:hover,
+.letter-tab.is-active {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(236, 241, 255, 0.08);
+  color: var(--text);
+}
+
+.letter-theme {
+  margin-bottom: 16px;
+  color: var(--faint);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.dreamlist-section .section-heading {
+  max-width: 780px;
+}
+
+.wish-list-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.wish-toggle {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 18px;
+  align-items: center;
+  width: 100%;
+  padding: 24px 24px 24px 22px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.68), rgba(8, 13, 25, 0.5)),
+    rgba(10, 17, 31, 0.52);
+  color: var(--text);
+  box-shadow: var(--shadow-card);
+  text-align: left;
+  transition: transform 0.42s ease, border-color 0.42s ease, box-shadow 0.42s ease, background-color 0.42s ease;
+}
+
+.wish-toggle:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.wish-toggle-mark {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 0 0 4px transparent;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+}
+
+.wish-toggle-copy {
+  display: grid;
+  gap: 8px;
+}
+
+.wish-toggle-meta {
+  color: var(--faint);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.wish-toggle-title {
+  font-family: "Noto Serif SC", serif;
+  font-size: 1.24rem;
+  line-height: 1.28;
+}
+
+.wish-toggle-note {
+  color: var(--muted);
+  line-height: 1.74;
+}
+
+.wish-toggle-state {
+  color: var(--faint);
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+
+.wish-toggle.is-done {
+  border-color: rgba(219, 227, 255, 0.18);
+  background:
+    linear-gradient(180deg, rgba(22, 31, 58, 0.82), rgba(9, 15, 28, 0.56)),
+    rgba(10, 17, 31, 0.58);
+}
+
+.wish-toggle.is-done .wish-toggle-mark {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0 28%, rgba(184, 197, 255, 0.9) 44%, rgba(120, 128, 255, 0.48) 72%, transparent 100%);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 0 18px rgba(214, 222, 255, 0.26);
+  transform: scale(1.05);
+}
+
+.wish-toggle.is-done .wish-toggle-title {
+  color: #f6f8ff;
+}
+
+.wish-toggle.is-done .wish-toggle-state {
+  color: var(--text);
 }
 
 .ending-section {
@@ -932,6 +1361,7 @@ blockquote {
   display: grid;
   gap: 18px;
   color: var(--soft-text);
+  transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
 .reveal {
@@ -1039,11 +1469,28 @@ body.js-ready .reveal.is-visible {
   .interactive-layout {
     grid-template-columns: 1fr;
   }
+
+  .ritual-grid,
+  .wish-list-board {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 900px) {
   .section {
     padding: 104px 0;
+  }
+
+  .ritual-card {
+    min-height: auto;
+  }
+
+  .memorial-grid {
+    gap: 14px;
+  }
+
+  .memorial-item {
+    min-height: 196px;
   }
 
   .timeline::before {
@@ -1071,6 +1518,10 @@ body.js-ready .reveal.is-visible {
   .letter-card {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .mailbox-preview {
+    width: 100%;
   }
 }
 
@@ -1133,6 +1584,7 @@ body.js-ready .reveal.is-visible {
   }
 
   .hero-note-card,
+  .ritual-card,
   .wish-card,
   .timeline-content,
   .letter-card,
@@ -1168,10 +1620,60 @@ body.js-ready .reveal.is-visible {
     gap: 14px;
   }
 
+  .ritual-grid,
+  .wish-list-board {
+    gap: 16px;
+  }
+
+  .memorial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ritual-card h3,
+  .lucky-result-text,
+  .wish-toggle-title {
+    font-size: 1.3rem;
+  }
+
+  .ritual-text,
+  .wish-toggle-note {
+    font-size: 0.96rem;
+  }
+
+  .memorial-item {
+    min-height: auto;
+    padding: 22px 18px 20px;
+    border-radius: 24px;
+  }
+
+  .memorial-item-title {
+    font-size: 1.1rem;
+  }
+
+  .memorial-item-number {
+    font-size: clamp(2.55rem, 14vw, 3.5rem);
+  }
+
+  .memorial-item-meta,
+  .memorial-item-note,
+  .memorial-footnote {
+    font-size: 0.9rem;
+  }
+
   .wish-text {
     min-height: 6.2rem;
     font-size: clamp(1.34rem, 6.6vw, 1.72rem);
     line-height: 1.78;
+  }
+
+  .lucky-card {
+    padding: 34px 18px 24px;
+    gap: 18px;
+  }
+
+  .lucky-result {
+    padding: 20px 18px;
+    border-radius: 22px;
   }
 
   .constellation-panel {
@@ -1185,6 +1687,29 @@ body.js-ready .reveal.is-visible {
   .interactive-star {
     width: 22px;
     height: 22px;
+  }
+
+  .mailbox-preview,
+  .mailbox-tabs {
+    gap: 8px;
+  }
+
+  .mailbox-pill,
+  .letter-tab {
+    width: 100%;
+    text-align: center;
+  }
+
+  .wish-toggle {
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    align-items: start;
+    padding: 22px 18px;
+  }
+
+  .wish-toggle-state {
+    grid-column: 2;
+    margin-top: 4px;
   }
 
   .line-2 {
@@ -1229,7 +1754,7 @@ body.js-ready .reveal.is-visible {
   }
 }
 
-  </style>
+</style>
 </head>
 <body>
   <div class="sky-backdrop" aria-hidden="true">
@@ -1296,6 +1821,85 @@ body.js-ready .reveal.is-visible {
           <p id="wish-text" class="wish-text" aria-live="polite">愿你今天的心情轻一点，像夜里的一束星光，安静，却一直亮着。</p>
           <p class="wish-hint">刷新页面会换一句，点按钮也可以再听一句。</p>
           <button class="ghost-button" id="new-wish" type="button">换一句温柔的话</button>
+        </div>
+      </section>
+
+      <section class="section ritual-section reveal" id="ritual">
+        <div class="section-heading">
+          <p class="section-kicker">Gentle Ritual</p>
+          <h2>比起说很多漂亮的话，我更想把照顾和陪伴放进每一天里</h2>
+          <p class="section-description">
+            有些心意不需要很夸张，它更像是一些很轻的提醒、一些悄悄被记住的时间，
+            还有在普通日子里也会反复出现的在意。
+          </p>
+        </div>
+
+        <div class="ritual-grid">
+          <article class="glass-panel ritual-card reminder-card">
+            <p class="section-kicker">今日温柔提醒</p>
+            <h3>想轻轻提醒你一下</h3>
+            <p id="gentle-reminder-text" class="ritual-text" aria-live="polite">
+              记得喝一点水，慢一点也没关系，别让今天太辛苦地从你身上经过。
+            </p>
+            <button class="ghost-button ritual-button" id="refresh-reminder" type="button">再听一句照顾</button>
+          </article>
+
+          <article class="glass-panel ritual-card memorial-card">
+            <p class="section-kicker">纪念时间</p>
+            <h3>想把和你有关的几个重要日子，都认真记住</h3>
+            <p class="memorial-intro">
+              有的是已经开始的日子，有的是正在慢慢靠近的生日。
+              想把它们都放在这里，像以后很多次打开时，都能轻轻想起你。
+            </p>
+
+            <div class="memorial-grid">
+              <article class="memorial-item is-birthday">
+                <p class="memorial-item-kicker">生日倒计时</p>
+                <h4 class="memorial-item-title">离星宝的生日还有</h4>
+                <div class="memorial-item-value" aria-live="polite">
+                  <span id="xingbao-birthday-count" class="memorial-item-number">0</span>
+                  <span class="memorial-item-unit">天</span>
+                </div>
+                <p id="xingbao-birthday-date" class="memorial-item-meta">农历七月二十三 · 下一次是 2026.09.04</p>
+                <p class="memorial-item-note">想把那天提前记好，等它到的时候，好好陪你开心。</p>
+              </article>
+
+              <article class="memorial-item is-birthday">
+                <p class="memorial-item-kicker">生日倒计时</p>
+                <h4 class="memorial-item-title">离我的生日还有</h4>
+                <div class="memorial-item-value" aria-live="polite">
+                  <span id="my-birthday-count" class="memorial-item-number">0</span>
+                  <span class="memorial-item-unit">天</span>
+                </div>
+                <p id="my-birthday-date" class="memorial-item-meta">农历腊月初二 · 下一次是 2027.01.09</p>
+                <p class="memorial-item-note">也想把这一天悄悄留着，等轮到它的时候，和你分享同一份开心。</p>
+              </article>
+
+              <article class="memorial-item is-memory">
+                <p class="memorial-item-kicker">认识纪念</p>
+                <h4 class="memorial-item-title">我们已经认识</h4>
+                <div class="memorial-item-value" aria-live="polite">
+                  <span id="meeting-days-count" class="memorial-item-number">0</span>
+                  <span class="memorial-item-unit">天</span>
+                </div>
+                <p id="meeting-days-date" class="memorial-item-meta">自 2026.03.20 起</p>
+                <p class="memorial-item-note">从那天开始，你就已经被我认真放进了很特别的位置里。</p>
+              </article>
+
+              <article class="memorial-item is-memory">
+                <p class="memorial-item-kicker">在一起纪念</p>
+                <h4 class="memorial-item-title">我们已经在一起</h4>
+                <div class="memorial-item-value" aria-live="polite">
+                  <span id="together-days-count" class="memorial-item-number">0</span>
+                  <span class="memorial-item-unit">天</span>
+                </div>
+                <p id="together-days-date" class="memorial-item-meta">自 2026.04.08 起</p>
+                <p class="memorial-item-note">想把以后很多平常的一天，也继续很自然地算进这里面。</p>
+              </article>
+            </div>
+
+            <p class="memorial-footnote">有些时间用来回望，有些时间用来期待，它们都很值得被轻轻记住。</p>
+          </article>
         </div>
       </section>
 
@@ -1461,17 +2065,122 @@ body.js-ready .reveal.is-visible {
         </div>
       </section>
 
-      <section class="section letter-section reveal" id="letter">
-        <div class="letter-card">
-          <div class="letter-copy">
-            <p class="section-kicker">Letter Modal</p>
-            <h2>还有一封想认真写给你的短笺</h2>
-            <p class="section-description">
-              有些话适合放进页面里，有些话更适合安安静静地写成一封信，
-              留给你慢慢看。
-            </p>
+      <section class="section lucky-section reveal" id="lucky-star">
+        <div class="section-heading center">
+          <p class="section-kicker">Today's Lucky Star</p>
+          <h2>今天的幸运星，也想替我送你一点点好运和底气</h2>
+          <p class="section-description">
+            它不一定会让所有事都立刻变顺利，但希望点开它的时候，
+            你会觉得今天也有人在悄悄站在你这边。
+          </p>
+        </div>
+
+        <div class="glass-panel lucky-card">
+          <div class="lucky-orbit" aria-hidden="true">
+            <span class="lucky-orbit-ring lucky-orbit-ring-a"></span>
+            <span class="lucky-orbit-ring lucky-orbit-ring-b"></span>
+            <span class="lucky-orbit-star lucky-orbit-star-a"></span>
+            <span class="lucky-orbit-star lucky-orbit-star-b"></span>
+            <span class="lucky-orbit-star lucky-orbit-star-c"></span>
           </div>
-          <button class="primary-button secondary-tone" id="open-letter" type="button">写给星宝</button>
+          <button class="primary-button lucky-button" id="reveal-lucky-star" type="button">领取今日幸运星</button>
+          <div class="lucky-result" id="lucky-result" aria-live="polite">
+            <p class="lucky-result-tag">Tonight's lucky line</p>
+            <p id="lucky-result-text" class="lucky-result-text">愿你今天的好运，先从一点点轻松开始。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section letter-section reveal" id="letter">
+        <div class="letter-card mailbox-card">
+          <div class="letter-copy">
+            <p class="section-kicker">Mailbox</p>
+            <h2>给星宝留了一只可以慢慢打开的小信箱</h2>
+            <p class="section-description">
+              有些话不只适合在一种时候出现。想把它们分成几封小信，
+              在你累的时候、开心的时候、或者想一想未来的时候，都能陪你一下。
+            </p>
+            <div class="mailbox-preview">
+              <button class="mailbox-pill" type="button" data-open-letter="today">今天想对你说</button>
+              <button class="mailbox-pill" type="button" data-open-letter="tired">在你累的时候想说</button>
+              <button class="mailbox-pill" type="button" data-open-letter="happy">在你开心的时候想说</button>
+              <button class="mailbox-pill" type="button" data-open-letter="future">关于未来想说的话</button>
+            </div>
+          </div>
+          <button class="primary-button secondary-tone" id="open-letter" type="button">打开小信箱</button>
+        </div>
+      </section>
+
+      <section class="section dreamlist-section reveal" id="wish-list">
+        <div class="section-heading center">
+          <p class="section-kicker">Wish List</p>
+          <h2>有一些小小的愿望，想和你一起慢慢完成</h2>
+          <p class="section-description">
+            它们不是任务，更像是先轻轻放进未来里的几束光。点一下，它就会被记住；
+            等真的做到的那天，再把那份开心留给我们。
+          </p>
+        </div>
+
+        <div class="wish-list-board">
+          <button class="wish-toggle" type="button" data-wish-id="sunrise" aria-pressed="false">
+            <span class="wish-toggle-mark" aria-hidden="true"></span>
+            <span class="wish-toggle-copy">
+              <span class="wish-toggle-meta">想和你一起</span>
+              <span class="wish-toggle-title">去海边看一次日出</span>
+              <span class="wish-toggle-note">把困意、海风和一点点悄悄升起的开心，一起留在清晨里。</span>
+            </span>
+            <span class="wish-toggle-state">轻轻记下</span>
+          </button>
+
+          <button class="wish-toggle" type="button" data-wish-id="movie" aria-pressed="false">
+            <span class="wish-toggle-mark" aria-hidden="true"></span>
+            <span class="wish-toggle-copy">
+              <span class="wish-toggle-meta">想和你一起</span>
+              <span class="wish-toggle-title">看一场晚一点结束的电影</span>
+              <span class="wish-toggle-note">散场以后慢慢走回去，把电影里外的心情都聊给彼此听。</span>
+            </span>
+            <span class="wish-toggle-state">轻轻记下</span>
+          </button>
+
+          <button class="wish-toggle" type="button" data-wish-id="nightwalk" aria-pressed="false">
+            <span class="wish-toggle-mark" aria-hidden="true"></span>
+            <span class="wish-toggle-copy">
+              <span class="wish-toggle-meta">想和你一起</span>
+              <span class="wish-toggle-title">在晚风里多走一段路</span>
+              <span class="wish-toggle-note">不赶时间，不设终点，只想把那天的心情走得轻一点。</span>
+            </span>
+            <span class="wish-toggle-state">轻轻记下</span>
+          </button>
+
+          <button class="wish-toggle" type="button" data-wish-id="photo" aria-pressed="false">
+            <span class="wish-toggle-mark" aria-hidden="true"></span>
+            <span class="wish-toggle-copy">
+              <span class="wish-toggle-meta">想和你一起</span>
+              <span class="wish-toggle-title">拍一组不刻意的照片</span>
+              <span class="wish-toggle-note">不用很正式，只要以后翻到的时候，会觉得那时候真好。</span>
+            </span>
+            <span class="wish-toggle-state">轻轻记下</span>
+          </button>
+
+          <button class="wish-toggle" type="button" data-wish-id="cooking" aria-pressed="false">
+            <span class="wish-toggle-mark" aria-hidden="true"></span>
+            <span class="wish-toggle-copy">
+              <span class="wish-toggle-meta">想和你一起</span>
+              <span class="wish-toggle-title">认真做一顿属于我们的饭</span>
+              <span class="wish-toggle-note">厨房有点乱也没关系，只要最后坐下来吃的时候心里是暖的。</span>
+            </span>
+            <span class="wish-toggle-state">轻轻记下</span>
+          </button>
+
+          <button class="wish-toggle" type="button" data-wish-id="travel" aria-pressed="false">
+            <span class="wish-toggle-mark" aria-hidden="true"></span>
+            <span class="wish-toggle-copy">
+              <span class="wish-toggle-meta">想和你一起</span>
+              <span class="wish-toggle-title">去一个新的城市住两天</span>
+              <span class="wish-toggle-note">白天看风景，晚上慢慢回房间，把“和你出去”也变成一种期待。</span>
+            </span>
+            <span class="wish-toggle-state">轻轻记下</span>
+          </button>
         </div>
       </section>
 
@@ -1491,20 +2200,22 @@ body.js-ready .reveal.is-visible {
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="letter-title">
       <button class="modal-close" type="button" id="close-letter" aria-label="关闭信件">×</button>
       <p class="modal-tag">To Xingbao</p>
-      <h2 id="letter-title">写给星宝</h2>
-      <div class="modal-body">
+      <h2 id="letter-title">写给星宝的小信箱</h2>
+      <div class="mailbox-tabs" id="mailbox-tabs" role="tablist" aria-label="信件列表">
+        <button class="letter-tab is-active" type="button" role="tab" aria-selected="true" data-letter="today">今天想对你说</button>
+        <button class="letter-tab" type="button" role="tab" aria-selected="false" data-letter="tired">在你累的时候</button>
+        <button class="letter-tab" type="button" role="tab" aria-selected="false" data-letter="happy">在你开心的时候</button>
+        <button class="letter-tab" type="button" role="tab" aria-selected="false" data-letter="future">关于未来</button>
+      </div>
+      <p id="letter-theme" class="letter-theme">今天想对你说</p>
+      <div class="modal-body" id="letter-body">
         <p>
           想把这封不算很长的信留给你。不是为了说多么轰轰烈烈的话，
-          只是很认真地希望，你每天醒来都能有一点好心情，忙的时候记得照顾自己，
-          累的时候也知道，有人一直在惦记你。
+          只是想认真地告诉你，今天也希望你有一点好心情，也有被好好照顾的时刻。
         </p>
         <p>
-          我也很期待，如果以后我们真的可以并肩走一段不短的路，就去散步、看晚霞、
-          吃很多普通却热乎的饭，拍下一些当下看起来平常、以后想起却会舍不得删掉的照片。
-        </p>
-        <p>
-          愿你每天都好，健康、安心、被温柔对待。也愿以后有很多很多天，我们彼此都在，
-          不着急，不喧闹，慢慢陪伴，慢慢靠近，慢慢把未来过成想要的样子。
+          你不用每一刻都表现得很厉害、很稳妥，偶尔想慢一点、安静一点，也完全没有关系。
+          如果可以，我想把“你今天过得还好吗”这件事，认真地放在每天心里。
         </p>
       </div>
     </div>
@@ -1524,6 +2235,28 @@ const wishes = [
   "愿你想做的事慢慢实现，想去的地方终会抵达，想要的陪伴也不会缺席。"
 ];
 
+const gentleReminders = [
+  "记得喝一点水，慢一点也没关系，别让今天太辛苦地从你身上经过。",
+  "如果忙了一整天，也别忘了好好吃饭，空着肚子会让世界都显得有点急。",
+  "累的时候早点休息，不需要把每一件事都扛得很满，你已经很努力了。",
+  "今天如果心里有一点乱，也没关系，先照顾好自己，其他事可以慢慢来。",
+  "如果现在还在忙，记得偶尔站起来活动一下，让肩膀和心情都松一松。",
+  "别总把自己放在最后面，你的睡眠、胃口和情绪，也都值得被认真对待。",
+  "今天也请对自己温柔一点，不舒服的时候就停一停，不用什么都逞强。",
+  "记得让自己吃到热的东西、喝到温的水，也让今天结束得比昨天轻一点。"
+];
+
+const luckyStarLines = [
+  "愿你今天遇见的第一个小幸运，是心里突然变轻一点。",
+  "今天的好运正在路上，希望它先从一条好消息开始。",
+  "愿你做的每一件事，都刚好多一点顺利，少一点为难自己。",
+  "希望你今天被温柔回应，也被好运轻轻偏爱一下。",
+  "愿你今天抬头的时候，刚好看见好天气，也刚好想笑一下。",
+  "今天的幸运星想说，很多好事正在慢慢靠近你，不用着急。",
+  "愿你今天的底气，来自被认真爱着，也来自你本身就很好。",
+  "希望你今天有一点被偏爱的证据，比如顺利、轻松，或者一个刚好的拥抱。"
+];
+
 const starPhrases = [
   "今天也要对自己温柔一点。",
   "希望你现在这一刻，是被轻轻接住的。",
@@ -1537,10 +2270,99 @@ const starPhrases = [
   "以后很多日子，都想陪你慢慢走。"
 ];
 
+const mailboxLetters = [
+  {
+    id: "today",
+    tabLabel: "今天想对你说",
+    theme: "今天想对你说",
+    paragraphs: [
+      "想在今天也认真地告诉你，希望你有一点好心情，也有被好好照顾的时刻。",
+      "你不用每一刻都表现得很厉害、很稳妥，偶尔想慢一点、安静一点，也完全没有关系。",
+      "如果可以，我想把“你今天过得还好吗”这件事，认真地放在每天心里。"
+    ]
+  },
+  {
+    id: "tired",
+    tabLabel: "在你累的时候",
+    theme: "在你累的时候想说",
+    paragraphs: [
+      "如果你今天有一点累，就先别急着要求自己立刻振作起来，先坐一会儿，先喘口气。",
+      "很多时候辛苦不是因为你不够好，而是你已经太认真了，才会把好多事都放在心上。",
+      "想在你疲惫的时候提醒你一下，休息不是偷懒，被照顾也不是软弱，你值得先被安稳地接住。"
+    ]
+  },
+  {
+    id: "happy",
+    tabLabel: "在你开心的时候",
+    theme: "在你开心的时候想说",
+    paragraphs: [
+      "如果你今天很开心，我会替你再多开心一点，因为喜欢的人有好心情，本来就很值得高兴。",
+      "希望以后你遇到想分享的好事，会自然地想到我，而我也会一直认真地听你说。",
+      "那些你笑得很轻松的时刻，我都觉得特别珍贵，也想陪你把它们记久一点。"
+    ]
+  },
+  {
+    id: "future",
+    tabLabel: "关于未来",
+    theme: "关于未来想说的话",
+    paragraphs: [
+      "我期待的未来，不是很夸张的热烈，而是很多普通的一天，都能很自然地把彼此放进生活里。",
+      "想和你去散步、看晚霞、吃热乎乎的饭，也想在平常得不能再平常的日子里，继续认真喜欢你。",
+      "如果未来真的很长，我想把稳定、耐心和偏爱，都慢慢放进和你有关的时间里。"
+    ]
+  }
+];
+
+// Update these dates later if you want to refresh the memorial module.
+const IMPORTANT_DATES = {
+  meetingDate: "2026-03-20",
+  togetherDate: "2026-04-08",
+  lunarBirthdays: {
+    xingbao: {
+      lunarMonth: "Seventh Month",
+      lunarDay: 23,
+      lunarLabel: "农历七月二十三"
+    },
+    mine: {
+      lunarMonth: "Twelfth Month",
+      lunarDay: 2,
+      lunarLabel: "农历腊月初二"
+    }
+  }
+};
+
+const WISH_LIST_STORAGE_KEY = "xingbao-wish-list-state";
+
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let weekdayFormatter = null;
+let lunarCalendarFormatter = null;
+
+try {
+  weekdayFormatter = new Intl.DateTimeFormat("zh-CN", { weekday: "short" });
+  lunarCalendarFormatter = new Intl.DateTimeFormat("en-u-ca-chinese", { month: "long", day: "numeric" });
+} catch {
+  weekdayFormatter = null;
+  lunarCalendarFormatter = null;
+}
 
 const wishText = document.getElementById("wish-text");
 const newWishButton = document.getElementById("new-wish");
+const gentleReminderText = document.getElementById("gentle-reminder-text");
+const refreshReminderButton = document.getElementById("refresh-reminder");
+const memorialNodes = {
+  xingbaoBirthdayCount: document.getElementById("xingbao-birthday-count"),
+  xingbaoBirthdayDate: document.getElementById("xingbao-birthday-date"),
+  myBirthdayCount: document.getElementById("my-birthday-count"),
+  myBirthdayDate: document.getElementById("my-birthday-date"),
+  meetingDaysCount: document.getElementById("meeting-days-count"),
+  meetingDaysDate: document.getElementById("meeting-days-date"),
+  togetherDaysCount: document.getElementById("together-days-count"),
+  togetherDaysDate: document.getElementById("together-days-date")
+};
+const revealLuckyStarButton = document.getElementById("reveal-lucky-star");
+const luckyResult = document.getElementById("lucky-result");
+const luckyResultText = document.getElementById("lucky-result-text");
 const starMessage = document.getElementById("star-message");
 const trailLayer = document.getElementById("trail-layer");
 const letterModal = document.getElementById("letter-modal");
@@ -1548,11 +2370,20 @@ const openLetterButton = document.getElementById("open-letter");
 const closeLetterButton = document.getElementById("close-letter");
 const closeModalElements = document.querySelectorAll("[data-close-modal]");
 const interactiveStars = document.querySelectorAll(".interactive-star");
+const mailboxTabs = document.querySelectorAll(".letter-tab");
+const mailboxPreviewButtons = document.querySelectorAll("[data-open-letter]");
+const letterTheme = document.getElementById("letter-theme");
+const letterBody = document.getElementById("letter-body");
+const wishToggles = document.querySelectorAll(".wish-toggle");
 
 let activeWish = "";
+let activeReminder = "";
+let activeLuckyLine = "";
 let activePhrase = "";
+let activeLetterId = "today";
 let lastTrailTime = 0;
 let lastFocusedElement = null;
+let resizeTimer = null;
 
 document.body.classList.add("js-ready");
 
@@ -1570,14 +2401,166 @@ function pickRandom(list, previous) {
   return nextItem;
 }
 
-function updateWish() {
-  activeWish = pickRandom(wishes, activeWish);
-  wishText.classList.add("is-switching");
+function setAnimatedText(element, className, text, delay = 160) {
+  if (!element) {
+    return;
+  }
+
+  element.classList.add(className);
 
   window.setTimeout(() => {
-    wishText.textContent = activeWish;
-    wishText.classList.remove("is-switching");
-  }, prefersReducedMotion ? 0 : 170);
+    element.textContent = text;
+    element.classList.remove(className);
+  }, prefersReducedMotion ? 0 : delay);
+}
+
+function updateWish() {
+  activeWish = pickRandom(wishes, activeWish);
+  setAnimatedText(wishText, "is-switching", activeWish, 170);
+}
+
+function updateGentleReminder() {
+  activeReminder = pickRandom(gentleReminders, activeReminder);
+  setAnimatedText(gentleReminderText, "is-refreshing", activeReminder, 180);
+}
+
+function createLocalDate(dateString, hour = 0) {
+  const [year, month, day] = dateString.split("-").map(Number);
+  return new Date(year, month - 1, day, hour, 0, 0, 0);
+}
+
+function getTodayAt(hour = 0) {
+  const today = new Date();
+  return new Date(today.getFullYear(), today.getMonth(), today.getDate(), hour, 0, 0, 0);
+}
+
+function formatDisplayDate(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}.${month}.${day}`;
+}
+
+function setNodeText(node, text) {
+  if (node) {
+    node.textContent = text;
+  }
+}
+
+function formatWeekday(date) {
+  return weekdayFormatter ? ` · ${weekdayFormatter.format(date)}` : "";
+}
+
+function calculateElapsedDays(dateString) {
+  const millisecondsPerDay = 24 * 60 * 60 * 1000;
+  const startDate = createLocalDate(dateString, 0);
+  const today = getTodayAt(0);
+  const differenceInDays = Math.floor((today - startDate) / millisecondsPerDay);
+  return differenceInDays >= 0 ? differenceInDays + 1 : 0;
+}
+
+function getLunarMonthDay(date) {
+  if (!lunarCalendarFormatter) {
+    return null;
+  }
+
+  try {
+    const parts = lunarCalendarFormatter.formatToParts(date);
+    const month = parts.find((part) => part.type === "month")?.value || "";
+    const day = Number(parts.find((part) => part.type === "day")?.value || "0");
+
+    return { month, day };
+  } catch {
+    return null;
+  }
+}
+
+function findNextLunarDate(lunarMonth, lunarDay) {
+  const anchorDate = getTodayAt(12);
+
+  for (let offset = 0; offset <= 430; offset += 1) {
+    const candidate = new Date(anchorDate);
+    candidate.setDate(anchorDate.getDate() + offset);
+
+    const lunarDate = getLunarMonthDay(candidate);
+
+    if (lunarDate && lunarDate.month === lunarMonth && lunarDate.day === lunarDay) {
+      return {
+        date: candidate,
+        daysUntil: offset
+      };
+    }
+  }
+
+  return null;
+}
+
+function renderCountdownMemorial(config, countNode, metaNode) {
+  const upcomingDate = findNextLunarDate(config.lunarMonth, config.lunarDay);
+
+  if (!upcomingDate) {
+    setNodeText(countNode, "—");
+    setNodeText(metaNode, `${config.lunarLabel} · 当前浏览器暂时无法计算倒计时`);
+    return;
+  }
+
+  const nextDateLabel = upcomingDate.daysUntil === 0
+    ? "就是今天"
+    : `下一次是 ${formatDisplayDate(upcomingDate.date)}${formatWeekday(upcomingDate.date)}`;
+
+  setNodeText(countNode, upcomingDate.daysUntil.toLocaleString("zh-CN"));
+  setNodeText(metaNode, `${config.lunarLabel} · ${nextDateLabel}`);
+}
+
+function renderElapsedMemorial(dateString, countNode, metaNode) {
+  setNodeText(countNode, calculateElapsedDays(dateString).toLocaleString("zh-CN"));
+  setNodeText(metaNode, `自 ${dateString.replaceAll("-", ".")} 起`);
+}
+
+function renderMemorialTime() {
+  renderCountdownMemorial(
+    IMPORTANT_DATES.lunarBirthdays.xingbao,
+    memorialNodes.xingbaoBirthdayCount,
+    memorialNodes.xingbaoBirthdayDate
+  );
+  renderCountdownMemorial(
+    IMPORTANT_DATES.lunarBirthdays.mine,
+    memorialNodes.myBirthdayCount,
+    memorialNodes.myBirthdayDate
+  );
+  renderElapsedMemorial(
+    IMPORTANT_DATES.meetingDate,
+    memorialNodes.meetingDaysCount,
+    memorialNodes.meetingDaysDate
+  );
+  renderElapsedMemorial(
+    IMPORTANT_DATES.togetherDate,
+    memorialNodes.togetherDaysCount,
+    memorialNodes.togetherDaysDate
+  );
+}
+
+function updateLuckyStar(event) {
+  activeLuckyLine = pickRandom(luckyStarLines, activeLuckyLine);
+
+  if (luckyResult) {
+    luckyResult.classList.add("is-revealing");
+  }
+
+  setAnimatedText(luckyResultText, "is-switching", activeLuckyLine, 170);
+
+  window.setTimeout(() => {
+    if (luckyResult) {
+      luckyResult.classList.remove("is-revealing");
+    }
+  }, prefersReducedMotion ? 0 : 560);
+
+  if (revealLuckyStarButton) {
+    const rect = revealLuckyStarButton.getBoundingClientRect();
+    const x = event?.clientX || rect.left + rect.width / 2;
+    const y = event?.clientY || rect.top + rect.height / 2;
+    createWhisper(activeLuckyLine, x, y - 20);
+  }
 }
 
 function updateStarMessage() {
@@ -1629,6 +2612,10 @@ function setupReveal() {
 function buildStarfield() {
   const starfield = document.getElementById("starfield");
   const starCount = window.innerWidth < 700 ? 48 : 84;
+  if (!starfield) {
+    return;
+  }
+
   starfield.innerHTML = "";
 
   for (let index = 0; index < starCount; index += 1) {
@@ -1652,6 +2639,9 @@ function scheduleMeteor() {
   }
 
   const meteorField = document.getElementById("meteor-field");
+  if (!meteorField) {
+    return;
+  }
 
   const createMeteor = () => {
     if (document.hidden) {
@@ -1708,6 +2698,10 @@ function setupPointerTrail() {
 }
 
 function createWhisper(text, x, y) {
+  if (!text) {
+    return;
+  }
+
   const whisper = document.createElement("div");
   whisper.className = "floating-whisper";
   whisper.textContent = text;
@@ -1734,7 +2728,45 @@ function setupInteractiveStars() {
   });
 }
 
-function openLetterModal() {
+function getLetterById(letterId) {
+  return mailboxLetters.find((letter) => letter.id === letterId) || mailboxLetters[0];
+}
+
+function renderLetter(letterId = activeLetterId) {
+  const selectedLetter = getLetterById(letterId);
+  activeLetterId = selectedLetter.id;
+
+  mailboxTabs.forEach((tab) => {
+    const isActive = tab.dataset.letter === selectedLetter.id;
+    tab.classList.toggle("is-active", isActive);
+    tab.setAttribute("aria-selected", String(isActive));
+  });
+
+  if (letterTheme) {
+    letterTheme.textContent = selectedLetter.theme;
+  }
+
+  if (!letterBody) {
+    return;
+  }
+
+  letterBody.classList.add("is-switching");
+
+  window.setTimeout(() => {
+    letterBody.innerHTML = "";
+
+    selectedLetter.paragraphs.forEach((paragraph) => {
+      const node = document.createElement("p");
+      node.textContent = paragraph;
+      letterBody.appendChild(node);
+    });
+
+    letterBody.classList.remove("is-switching");
+  }, prefersReducedMotion ? 0 : 140);
+}
+
+function openLetterModal(letterId = activeLetterId) {
+  renderLetter(letterId);
   lastFocusedElement = document.activeElement;
   letterModal.classList.add("is-open");
   letterModal.setAttribute("aria-hidden", "false");
@@ -1753,8 +2785,21 @@ function closeLetterModal() {
 }
 
 function setupModal() {
-  openLetterButton.addEventListener("click", openLetterModal);
-  closeLetterButton.addEventListener("click", closeLetterModal);
+  if (openLetterButton) {
+    openLetterButton.addEventListener("click", () => openLetterModal(activeLetterId));
+  }
+
+  mailboxPreviewButtons.forEach((button) => {
+    button.addEventListener("click", () => openLetterModal(button.dataset.openLetter));
+  });
+
+  mailboxTabs.forEach((tab) => {
+    tab.addEventListener("click", () => renderLetter(tab.dataset.letter));
+  });
+
+  if (closeLetterButton) {
+    closeLetterButton.addEventListener("click", closeLetterModal);
+  }
 
   closeModalElements.forEach((element) => {
     element.addEventListener("click", closeLetterModal);
@@ -1767,8 +2812,60 @@ function setupModal() {
   });
 }
 
+function loadWishListState() {
+  try {
+    return JSON.parse(window.localStorage.getItem(WISH_LIST_STORAGE_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function saveWishListState(state) {
+  try {
+    window.localStorage.setItem(WISH_LIST_STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // Ignore storage failures to keep the experience uninterrupted.
+  }
+}
+
+function applyWishToggleState(button, isDone) {
+  button.classList.toggle("is-done", isDone);
+  button.setAttribute("aria-pressed", String(isDone));
+
+  const stateLabel = button.querySelector(".wish-toggle-state");
+  if (stateLabel) {
+    stateLabel.textContent = isDone ? "已经收藏" : "轻轻记下";
+  }
+}
+
+function setupWishList() {
+  const savedState = loadWishListState();
+
+  wishToggles.forEach((button) => {
+    const wishId = button.dataset.wishId;
+    applyWishToggleState(button, Boolean(savedState[wishId]));
+
+    button.addEventListener("click", () => {
+      const nextState = !button.classList.contains("is-done");
+      savedState[wishId] = nextState;
+      applyWishToggleState(button, nextState);
+      saveWishListState(savedState);
+    });
+  });
+}
+
+function setupResizeRefresh() {
+  window.addEventListener("resize", () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(buildStarfield, 180);
+  });
+}
+
 function init() {
   updateWish();
+  updateGentleReminder();
+  renderMemorialTime();
+  renderLetter(activeLetterId);
   setupSmoothScroll();
   setupReveal();
   buildStarfield();
@@ -1776,13 +2873,25 @@ function init() {
   setupPointerTrail();
   setupInteractiveStars();
   setupModal();
+  setupWishList();
+  setupResizeRefresh();
 
-  newWishButton.addEventListener("click", updateWish);
+  if (newWishButton) {
+    newWishButton.addEventListener("click", updateWish);
+  }
+
+  if (refreshReminderButton) {
+    refreshReminderButton.addEventListener("click", updateGentleReminder);
+  }
+
+  if (revealLuckyStarButton) {
+    revealLuckyStarButton.addEventListener("click", updateLuckyStar);
+  }
 }
 
 init();
 
-  </script>
+</script>
 </body>
 </html>
 
